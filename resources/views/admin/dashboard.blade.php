@@ -27,7 +27,27 @@
         </div>
 
         <!-- Stats Cards dengan Warna yang Berbeda -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+            <!-- Total Mahasiswa -->
+            <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl shadow-xl p-6 text-white hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-purple-100 text-sm font-medium mb-2">Total Mahasiswa</p>
+                        <p class="text-4xl font-extrabold">{{ \App\Models\User::where('role', 'mahasiswa')->count() }}</p>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-xl p-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-white/30">
+                    <a href="{{ route('admin.mahasiswa.index') }}" class="text-purple-100 text-xs hover:underline">
+                        Lihat Semua →
+                    </a>
+                </div>
+            </div>
+
             <!-- Total Proyek - Biru -->
             <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl shadow-xl p-6 text-white hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
                 <div class="flex items-center justify-between">
